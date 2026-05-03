@@ -1,1 +1,148 @@
-**ESSE REPOSITÓRIO É DEDICADO AO PROJETO FINAL DA DISCIPLINA DE APRENDIZADO DE MÁQUINA E RECONHECIMENTO DE PADRÕES**
+# 🚗 Interface do Carrinho (Front-end)
+
+Este módulo representa o **front-end do projeto**, responsável pela visualização e interação gráfica do sistema utilizando **Pygame**.
+
+---
+
+## 🧠 Arquitetura do Sistema
+
+O projeto é dividido em múltiplos componentes:
+
+### 🎮 Front-end
+
+* Interface gráfica com Pygame (`carro.py`)
+* Responsável por renderizar o carrinho e executar os comandos
+
+### ⚙️ Back-end
+
+* Captura de áudio em C#
+* Modelo de reconhecimento de voz (Python)
+* API intermediária (`controller_api.py`)
+
+---
+
+## 🔁 Fluxo do Sistema
+
+```id="flow123"
+Áudio (C#)
+   ↓
+Modelo de voz (Python)
+   ↓
+API (/command)
+   ↓
+Pygame (Front-end)
+   ↓
+Movimento do carrinho
+```
+
+---
+
+## 🎮 Comandos Suportados
+
+O front-end responde aos seguintes comandos:
+
+* `siga` → inicia o movimento
+* `pare` → para o movimento
+* `esquerda` → vira à esquerda
+* `direita` → vira à direita
+* `voltar` → gira 180° e continua andando
+
+⚠️ Os comandos devem estar em **minúsculo e sem acento**.
+
+---
+
+## 🌐 Integração com API
+
+O front-end consulta continuamente a API para obter comandos.
+
+### Endpoint:
+
+```id="endpoint123"
+GET http://localhost:5000/command
+```
+
+### Resposta esperada:
+
+```json id="resp123"
+{
+  "command": "direita"
+}
+```
+
+---
+
+## ⚙️ Requisitos
+
+* Python 3.x
+* pygame
+* requests
+
+Instale com:
+
+```bash id="install123"
+pip install pygame requests
+```
+
+---
+
+## ▶️ Como Executar
+
+### 1. Inicie a API (Back-end)
+
+```bash id="runapi123"
+uvicorn controller_api:app --port 5000
+```
+
+---
+
+### 2. Execute o front-end
+
+```bash id="runfront123"
+python carro.py
+```
+
+---
+
+## 🧪 Teste Manual (sem áudio)
+
+Você pode enviar comandos diretamente para a API:
+
+```powershell id="test123"
+Invoke-RestMethod -Uri "http://localhost:5000/command" `
+-Method Post `
+-Headers @{ "Content-Type" = "application/json" } `
+-Body '{"command":"siga"}'
+```
+
+---
+
+## 🎹 Controles de Teclado (Debug)
+
+* `W` → siga
+* `A` → esquerda
+* `D` → direita
+* `S` → voltar
+* `SPACE` → pare
+
+---
+
+## ⚠️ Observações
+
+* O front-end utiliza **polling** para buscar comandos da API
+* A API deve limpar o comando após leitura
+* O sistema continua rodando mesmo sem conexão com a API
+
+---
+
+## 🚀 Melhorias Futuras
+
+* Substituir polling por WebSocket
+* Implementar física mais realista
+* Criar fila de comandos
+* Adicionar feedback visual dos comandos
+
+---
+
+## 🧠 Resumo
+
+> O front-end é responsável apenas pela interface e execução dos comandos — toda a lógica de áudio e decisão ocorre no back-end.
