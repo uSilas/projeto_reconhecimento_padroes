@@ -116,7 +116,7 @@ public static class AudioPostProcessor
 {
     private const int SAMPLE_RATE = 16000;
     private const float MIN_DURATION = 0.75f;
-    private const float MAX_DURATION = 3.92f;
+    private const float MAX_DURATION = 3f;
 
     private static readonly int TARGET_SAMPLES = (int)(MAX_DURATION * SAMPLE_RATE);
 

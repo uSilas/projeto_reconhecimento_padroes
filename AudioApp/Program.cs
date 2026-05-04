@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Text.Json;
+
 
 class Program
 {
@@ -35,13 +37,25 @@ class Program
             AudioUtils.SaveAsWav(processed, filename);
 
             Console.WriteLine($"Salvo: {filename}");
-
+            
             // ✅ chama API Python
             var prediction = await pythonClient.SendAudioAsync(filename); 
+            var result = JsonSerializer.Deserialize<PredictionResponse>(prediction);
 
+            if (result == null)
+            {
+                Console.WriteLine("Erro ao desserializar JSON");
+                return;
+            }
+
+            var command = result.command;
+
+            Console.WriteLine($"Comando limpo: {command}");
             Console.WriteLine($"Predição: {prediction}");
-
-            await apiNotifier.SendAsync(prediction);
+            Console.WriteLine($"TIPO: {prediction.GetType()}");
+            Console.WriteLine($"ENVIANDO PRO CARRO: {command}");
+            
+            await apiNotifier.SendAsync(command);
 
             float duration = processed.Length / 16000f;
 
