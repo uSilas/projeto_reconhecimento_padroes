@@ -1,0 +1,7 @@
+# AudioAppPython dependencies
+# Install with: pip install -r requirements.txt
+
+sounddevice==0.4.7
+numpy>=1.24
+scipy>=1.11
+requests>=2.31
