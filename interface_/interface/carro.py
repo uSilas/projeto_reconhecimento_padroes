@@ -29,7 +29,7 @@ FUNDO_PATH = BASE_DIR / "fundo.png"
 
 def get_command():
     try:
-        res = requests.get("http://localhost:5000/command", timeout=0.05)
+        res = requests.get("http://localhost:8001/command", timeout=0.05)
         return res.json().get("command")
     except:
         return None
