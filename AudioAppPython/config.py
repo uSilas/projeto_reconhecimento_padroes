@@ -54,8 +54,10 @@ TARGET_SAMPLE_RATE: int = 16000  # Hz — mono 16 kHz expected by the model
 # ---------------------------------------------------------------------------
 
 # Full URL of the endpoint that receives the WAV file.
-# controller_api.py should proxy or forward to Back_end_audio.
-PREDICTION_API_URL: str = "http://127.0.0.1:5000/predict"
+PREDICTION_API_URL: str = "http://127.0.0.1:8000/predict"
+
+# Full URL of the controller that the pygame client polls for commands.
+CONTROLLER_URL: str = "http://127.0.0.1:8001/command"
 
 # ---------------------------------------------------------------------------
 # Logging

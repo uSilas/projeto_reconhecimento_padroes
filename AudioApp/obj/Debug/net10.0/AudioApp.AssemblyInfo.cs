@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AudioApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+90c11ac6ba0ba5d4595569e476ce8c7d9ad4c518")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d4765b0a14929b7cd622a618e02c3b988b4d224")]
 [assembly: System.Reflection.AssemblyProductAttribute("AudioApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AudioApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

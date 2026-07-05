@@ -3,7 +3,8 @@ AudioAppPython - Voice-activated audio capture and forwarding service.
 
 Listens continuously, records only audio above a RMS threshold,
 validates duration (0.3s–2.5s), resamples to 16 kHz mono,
-and POSTs the WAV file to the prediction API.
+and POSTs the WAV file to the prediction API, then forwards
+the resulting command to the controller API.
 """
 
 import io
@@ -26,6 +27,7 @@ from config import (
     TARGET_SAMPLE_RATE,
     SILENCE_TIMEOUT,
     PREDICTION_API_URL,
+    CONTROLLER_URL,
     LOG_LEVEL,
 )
 
@@ -77,18 +79,41 @@ def to_wav_bytes(audio: np.ndarray, sample_rate: int) -> bytes:
 
 
 def send_audio(wav_bytes: bytes) -> None:
-    """POST WAV bytes to the prediction API as multipart/form-data."""
+    """
+    POST WAV bytes to the prediction API, then forward the resulting
+    command to the controller API (skips 'desconhecido').
+    """
     files = {"file": ("audio.wav", wav_bytes, "audio/wav")}
     try:
         response = requests.post(PREDICTION_API_URL, files=files, timeout=10)
         response.raise_for_status()
-        log.info("Prediction API response [%d]: %s", response.status_code, response.text)
+        result = response.json()
+        log.info("Prediction API response [%d]: %s", response.status_code, result)
+
+        command = result.get("command")
+        if command and command != "desconhecido":
+            _forward_command(command)
+
     except requests.exceptions.ConnectionError:
         log.error("Could not reach prediction API at %s", PREDICTION_API_URL)
     except requests.exceptions.Timeout:
         log.error("Prediction API request timed out")
     except requests.exceptions.HTTPError as exc:
         log.error("Prediction API HTTP error: %s", exc)
+
+
+def _forward_command(command: str) -> None:
+    """POST the recognised command to the controller API."""
+    try:
+        res = requests.post(CONTROLLER_URL, json={"command": command}, timeout=5)
+        res.raise_for_status()
+        log.info("Command forwarded to controller: %s", command)
+    except requests.exceptions.ConnectionError:
+        log.error("Could not reach controller API at %s", CONTROLLER_URL)
+    except requests.exceptions.Timeout:
+        log.error("Controller API request timed out")
+    except requests.exceptions.HTTPError as exc:
+        log.error("Controller API HTTP error: %s", exc)
 
 
 # ---------------------------------------------------------------------------
